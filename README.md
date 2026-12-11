@@ -38,7 +38,8 @@ Curated developer, ERP & accounting reference for **Belgium's mandatory B2B e-in
 - **[gflohr/e-invoice-eu](https://github.com/gflohr/e-invoice-eu)** (TypeScript) — EN 16931 / Peppol UBL generator.
 
 ### Hosted Stateless Edge API & Remote MCP (`0` Java / `0` Headless Chrome / `0` Storage)
-- **[EU/BE/FR/DE 2026 B2B Compliance & Peppol API (`compliance.bltech.tech` v2.4.0)](https://compliance.bltech.tech/)** — 100% deterministic, zero-LLM Cloudflare Edge API (`OpenAPI 3.1`), Remote MCP (`21` read-only tools at `/mcp`), and A2A v0.3 (`/a2a`) with signed SHA-256 / HMAC receipts:
+- **[EU/BE/FR/DE 2026 B2B Compliance & Peppol API (`compliance.bltech.tech` v2.5.0)](https://compliance.bltech.tech/)** — 100% deterministic, zero-LLM Cloudflare Edge API (`OpenAPI 3.1`), Remote MCP (`22` read-only tools at `/mcp`), and A2A v0.3 (`/a2a`) with signed SHA-256 / HMAC receipts:
+  - **1-Call Belgium 2026 Peppol & VIES Readiness Audit (Score 0–100 + Bulk CSV Audit)**: [`/be/peppol-readiness-check`](https://compliance.bltech.tech/be/peppol-readiness-check) · [`POST /v1/readiness/einvoice-2026`](https://compliance.bltech.tech/tools/einvoice-readiness-2026)
   - **Live OpenPeppol Participant Lookup (`0208` / `9925`) & Bulk Customer List Readiness**: [`POST /v1/verify/peppol`](https://compliance.bltech.tech/be/peppol-2026-api) · [`POST /v1/validate/batch`](https://compliance.bltech.tech/tools/batch-validator)
   - **Belgian OGM/VCS (`+++XXX/XXXX/XXXXX+++`) Validator & Check-Digit Generator (+ ISO 11649 `RF`)**: [`POST /v1/validate/payment-ref`](https://compliance.bltech.tech/be/ogm-vcs-peppol-api)
   - **Bidirectional Peppol UBL 2.1 ↔ Printable Hybrid PDF/A-3 (+ Auto Vector EPC069-12 SEPA QR) Converter**: [`POST /v1/convert/einvoice`](https://compliance.bltech.tech/tools/ubl-to-facturx)
