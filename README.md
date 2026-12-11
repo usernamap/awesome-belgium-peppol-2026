@@ -78,3 +78,5 @@ curl -sS -X POST https://compliance.bltech.tech/v1/convert/einvoice \
 MIT
 
 - **Nederlands / Vlaams (BE/NL) Tools**: [Gratis Peppol Check België 2026 (KBO 0208 + VIES)](https://compliance.bltech.tech/nl/peppol-check-belgie) · [UBL Factuur Lezer & JSON API](https://compliance.bltech.tech/nl/ubl-factuur-lezer) · [OGM Gestructureerde Mededeling Mod-97](https://compliance.bltech.tech/nl/ogm-gestructureerde-mededeling)
+
+- **ISO 20022 CAMT.053 / CAMT.054 & OGM/VCS Bank Reconciliatie (KBC, Belfius, ING, Exact Online)** : [CAMT.053 XML Lezer NL/BE](https://compliance.bltech.tech/nl/camt053-lezer-belgie-nederland) — automatische OGM `+++...+++` Mod-97 & saldo-pariteit (`POST /v1/parse/sepa-camt`).
