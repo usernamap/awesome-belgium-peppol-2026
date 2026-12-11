@@ -76,3 +76,5 @@ curl -sS -X POST https://compliance.bltech.tech/v1/convert/einvoice \
 
 ## License
 MIT
+
+- **Nederlands / Vlaams (BE/NL) Tools**: [Gratis Peppol Check België 2026 (KBO 0208 + VIES)](https://compliance.bltech.tech/nl/peppol-check-belgie) · [UBL Factuur Lezer & JSON API](https://compliance.bltech.tech/nl/ubl-factuur-lezer) · [OGM Gestructureerde Mededeling Mod-97](https://compliance.bltech.tech/nl/ogm-gestructureerde-mededeling)
