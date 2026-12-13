@@ -37,41 +37,75 @@ Curated developer, ERP & accounting reference for **Belgium's mandatory B2B e-in
 - **[num-num/ubl-invoice](https://github.com/num-num/ubl-invoice)** (PHP) — Popular Belgian PHP Peppol BIS 3.0 UBL 2.1 generator.
 - **[gflohr/e-invoice-eu](https://github.com/gflohr/e-invoice-eu)** (TypeScript) — EN 16931 / Peppol UBL generator.
 
-### Hosted Stateless Edge API & Remote MCP (`0` Java / `0` Headless Chrome / `0` Storage)
-- **[EU/BE/FR/DE 2026 B2B Compliance & Peppol API (`compliance.bltech.tech` v2.5.0)](https://compliance.bltech.tech/)** — 100% deterministic, zero-LLM Cloudflare Edge API (`OpenAPI 3.1`), Remote MCP (`22` read-only tools at `/mcp`), and A2A v0.3 (`/a2a`) with signed SHA-256 / HMAC receipts:
+### Hosted tools and API
+
+**Try the Belgian example.** Open the [invoice viewer](https://compliance.bltech.tech/tools/einvoice-viewer) and select **Example Peppol UBL (BE)**. Compare the buyer, currency and amount due with the XML before converting it. Use [the participant lookup](https://compliance.bltech.tech/be/peppol-readiness-check) separately. A directory match alone does not confirm delivery.
+
+BLTECH operates the linked API. Start without a key and [check limits and paid options](https://compliance.bltech.tech/fr/tarifs). Live participant lookups send the participant identifiers to OpenPeppol. A registry outage leaves the result inconclusive.
+
+- **[BLTECH compliance API](https://compliance.bltech.tech/)** — [REST requests](https://compliance.bltech.tech/docs/api), [27 MCP tools](https://compliance.bltech.tech/docs/mcp) and A2A. To authenticate a receipt, check both `server_authenticated: true` and `verification_status: "authenticated"` in the [verifier](https://compliance.bltech.tech/tools/verify-receipt). A checksum alone cannot identify the server.
   - **1-Call Belgium 2026 Peppol & VIES Readiness Audit (Score 0–100 + Bulk CSV Audit)**: [`/be/peppol-readiness-check`](https://compliance.bltech.tech/be/peppol-readiness-check) · [`POST /v1/readiness/einvoice-2026`](https://compliance.bltech.tech/tools/einvoice-readiness-2026)
   - **Live OpenPeppol Participant Lookup (`0208` / `9925`) & Bulk Customer List Readiness**: [`POST /v1/verify/peppol`](https://compliance.bltech.tech/be/peppol-2026-api) · [`POST /v1/validate/batch`](https://compliance.bltech.tech/tools/batch-validator)
   - **Belgian OGM/VCS (`+++XXX/XXXX/XXXXX+++`) Validator & Check-Digit Generator (+ ISO 11649 `RF`)**: [`POST /v1/validate/payment-ref`](https://compliance.bltech.tech/be/ogm-vcs-peppol-api)
-  - **Bidirectional Peppol UBL 2.1 ↔ Printable Hybrid PDF/A-3 (+ Auto Vector EPC069-12 SEPA QR) Converter**: [`POST /v1/convert/einvoice`](https://compliance.bltech.tech/tools/ubl-to-facturx)
+  - **Bidirectional Peppol UBL 2.1 ↔ Printable Hybrid PDF/A-3 (optional payment QR) Converter**: [`POST /v1/convert/einvoice`](https://compliance.bltech.tech/tools/ubl-to-facturx)
   - **ISO 20022 SEPA `pain.001` XML Generator & Bank Pre-Flight Rejection Validator (KBC, Belfius, ING, BNP)**: [`POST /v1/validate/sepa-pain001`](https://compliance.bltech.tech/tools/sepa-validator) · [`POST /v1/generate/sepa-pain001`](https://compliance.bltech.tech/tools/sepa-pain001)
   - **1-Call Belgian Supplier KYB (Live EU VIES Art. 138 + Live Peppol `0208` + SEPA IBAN Fraud Check)**: [`POST /v1/kyb/eu-supplier`](https://compliance.bltech.tech/tools/kyb-supplier)
   - **Zero-Credit API Key & Quota Diagnostics**: `GET /v1/auth/whoami`
-  - **Ready-to-import n8n, Postman v2.1 (`21` requests), Stripe/Node/Python & GitHub Actions kits**: [`usernamap/eu-b2b-compliance-mcp`](https://github.com/usernamap/eu-b2b-compliance-mcp)
+  - **Integration examples and the 28-request Postman collection** — [`usernamap/eu-b2b-compliance-mcp`](https://github.com/usernamap/eu-b2b-compliance-mcp)
   - **Sister Hubs**: [`awesome-eu-peppol-einvoicing-2026`](https://github.com/usernamap/awesome-eu-peppol-einvoicing-2026) · [`awesome-france-facturx-2026`](https://github.com/usernamap/awesome-france-facturx-2026) · [`awesome-germany-erechnung-xrechnung-zugferd-2026`](https://github.com/usernamap/awesome-germany-erechnung-xrechnung-zugferd-2026)
 
 ---
 
-## 4. Quick 1-Call Belgian B2B `cURL` Examples (Zero Signup Free Sandbox)
+## 4. Test the Belgian API without a key
+
+Use the sample data below. The first request checks the directory. Inspect `valid` and `upstream_available` before using the result.
 
 ```bash
-# 1. Verify if a Belgian company is live on OpenPeppol (auto-resolves 0208:<KBO> & 9925:be<KBO>)
-curl -sS -X POST https://compliance.bltech.tech/v1/verify/peppol \
+# Check the sample Belgian VAT identifier in the Peppol Directory.
+curl -q -fsS -X POST https://compliance.bltech.tech/v1/verify/peppol \
   -H "Content-Type: application/json" \
   -d '{"vat": "BE0403199702"}'
 
 # 2. Validate or generate a Belgian OGM / VCS structured communication (Febelfin Mod-97, 00->97)
-curl -sS -X POST https://compliance.bltech.tech/v1/validate/payment-ref \
+curl -q -fsS -X POST https://compliance.bltech.tech/v1/validate/payment-ref \
   -H "Content-Type: application/json" \
   -d '{"reference": "+++090/9337/55493+++"}'
 
-curl -sS -X POST https://compliance.bltech.tech/v1/validate/payment-ref \
+curl -q -fsS -X POST https://compliance.bltech.tech/v1/validate/payment-ref \
   -H "Content-Type: application/json" \
   -d '{"type": "be_ogm", "mode": "generate", "reference": "202600042"}'
+```
 
-# 3. Convert a received Peppol BIS 3.0 UBL 2.1 XML into a printable PDF/A-3 + scannable EPC SEPA QR
-curl -sS -X POST https://compliance.bltech.tech/v1/convert/einvoice \
-  -H "Content-Type: application/json" -H "Accept: application/pdf" -o invoice_readable.pdf \
-  -d '{"xml": "<Invoice ...>...</Invoice>", "target_format": "pdfa3", "include_epc_qr": true}'
+### Convert Peppol UBL to a printable PDF in Python
+
+Select **Example Peppol UBL (BE)** in the [viewer](https://compliance.bltech.tech/tools/einvoice-viewer) and save its XML input as `example-belgium.xml`. The request sends the full XML file to BLTECH. Use UTF-8 encoded test XML. This example keeps the payment QR code off, checks for a successful PDF response and refuses to replace an existing file. Check the invoice details before using the result.
+
+```python
+import http.client
+import json
+from pathlib import Path
+
+def convert_example(source, destination):
+    if destination.exists():
+        raise FileExistsError(destination)
+    xml = source.read_text(encoding="utf-8-sig")
+    payload = {"xml": xml, "target_format": "pdfa3", "include_epc_qr": False}
+    conn = http.client.HTTPSConnection("compliance.bltech.tech", timeout=20)
+    try:
+        conn.request("POST", "/v1/convert/einvoice", json.dumps(payload),
+                     {"Content-Type": "application/json", "Accept": "application/pdf"})
+        res = conn.getresponse()
+        if res.status != 200 or res.headers.get_content_type() != "application/pdf":
+            raise ValueError(f"Conversion refused (HTTP {res.status})")
+        pdf = res.read()
+    finally:
+        conn.close()
+    if not (pdf.startswith(b"%PDF-") and pdf.rstrip().endswith(b"%%EOF")):
+        raise ValueError("Invalid or incomplete PDF response")
+    with destination.open("xb") as out:
+        out.write(pdf)
+
+convert_example(Path("example-belgium.xml"), Path("example-belgium.pdf"))
 ```
 
 ## License
